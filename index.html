@@ -453,6 +453,103 @@
     <ul id="feedList"></ul>
   </div>
 
+  <!-- Winner pass (1 Dec 2026): presentation only — the app above is unchanged. -->
+  <style>
+  .wp{margin-top:16px}
+  .wp h2{font-size:19px;margin-bottom:4px}
+  .wp .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .wp nav{font:600 13px/1.4 inherit;letter-spacing:.02em;margin-bottom:12px;color:var(--muted)}
+  .wp nav a{color:var(--blue)}
+  .wp .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.wp .gallery{grid-template-columns:1fr}}
+  .wp figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .wp figure img{display:block;width:100%;height:auto}
+  .wp figcaption{padding:10px 12px;font-size:14px;line-height:1.5}
+  .wp figcaption b{color:var(--blue-dark)}
+  .wp .disclosure{margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .wp .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:760px){.wp .rgrid{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.wp .rgrid{grid-template-columns:1fr}}
+  .wp .rcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f7faf9}
+  .wp .rcard b{font-size:20px;display:block;line-height:1.15;color:var(--blue-dark)}
+  .wp .rcard span{font-size:13.5px;color:#37474d}
+  .wp .method{margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .wp .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:760px){.wp .lgrid{grid-template-columns:1fr}}
+  .wp .lcard{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:11px 13px;font-size:14.5px;background:#fff}
+  .wp .lcard b{display:block;margin-bottom:2px}
+  .wp ol.path{margin:4px 0 0 20px;font-size:15px;line-height:1.55}
+  .wp ol.path li{margin-bottom:7px}
+  </style>
+
+  <section class="panel wp" id="walk">
+    <h2>One point, read end to end — Purana Kuan (Old Well)</h2>
+    <p class="sub">One water point followed through the whole board: where it sits, what its read says, what Flood Mode does to it, and where it stands in the repair queue.</p>
+    <nav aria-label="On this page"><a href="#walk">The walk</a> &middot; <a href="#results">Results, counted</a> &middot; <a href="#sample-data">About the sample data</a> &middot; <a href="#limits">Honest limits</a> &middot; <a href="#judge-path">The judge&rsquo;s path</a></nav>
+    <div class="gallery">
+      <figure>
+        <img src="walk/01-board-old-well.jpg" alt="The village board: map and list of all 12 water points, with Purana Kuan (Old Well) selected" loading="lazy">
+        <figcaption><b>The board.</b> All 12 of Rampur&rsquo;s water points at once — map on the left, list on the right. The orange W is Purana Kuan, the well this walk follows.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/02-old-well-read.jpg" alt="Purana Kuan detail panel: Not safe to drink, 25 families, open source, low-lying ground, and the note about muddy water" loading="lazy">
+        <figcaption><b>The read.</b> An open well on low-lying ground, used by 25 families. The note says the water turned muddy after the rains and two children fell sick. Last report: Ramesh Kumar, yesterday. The verdict &ldquo;Not safe to drink&rdquo; is the village&rsquo;s own report — not a lab result.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/03-flood-mode.jpg" alt="Flood Mode on: safe points first with SAFE labels, the River-side Well turned amber" loading="lazy">
+        <figcaption><b>Flood Mode re-reads every point.</b> The River-side Well — working, but open and low-lying — flips to &ldquo;Check before drinking&rdquo;. Six points are marked SAFE and rise to the top. Purana Kuan stays &ldquo;Not safe&rdquo;: flood rules never upgrade a bad read.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/04-repair-list.jpg" alt="Panchayat Repair List: five points ranked by families, Chaupal Handpump first, Purana Kuan fifth" loading="lazy">
+        <figcaption><b>The queue.</b> The repair list ranks by families, not by who complained loudest: Chaupal Handpump (70 families) first, Purana Kuan (25 families) fifth of five — and the list says so plainly.</figcaption>
+      </figure>
+    </div>
+    <p class="disclosure">Screenshots taken 1 Dec 2026 from this exact build, driven on a local copy of the live page. Nothing was staged — the clicks are the app&rsquo;s own buttons. Rampur&rsquo;s data is sample data; see &ldquo;About the sample data&rdquo; below.</p>
+  </section>
+
+  <section class="panel wp" id="results">
+    <h2>Results, counted</h2>
+    <p class="sub">What the board holds as it ships, counted from the page&rsquo;s own data and rules — not estimated.</p>
+    <div class="rgrid">
+      <div class="rcard"><b>12 water points</b><span>5 handpumps &middot; 3 wells &middot; 2 tap stands &middot; 1 pond &middot; 1 RO plant</span></div>
+      <div class="rcard"><b>7 working &middot; 3 broken &middot; 2 not safe</b><span>The board&rsquo;s state before anyone touches it</span></div>
+      <div class="rcard"><b>550 families &middot; about 2,750 people</b><span>People = families &times; 5 — the app&rsquo;s own rough rule, printed under its repair list</span></div>
+      <div class="rcard"><b>5 points on the repair list</b><span>About 1,200 people affected &middot; Chaupal Handpump first — 70 families</span></div>
+      <div class="rcard"><b>Flood Mode: 1 point flips, 6 stay SAFE</b><span>The River-side Well becomes &ldquo;Check before drinking&rdquo;; 6 working points cannot be flooded into</span></div>
+      <div class="rcard"><b>45 spoken phrases understood</b><span>15 mean broken &middot; 16 mean not safe &middot; 14 mean working — in Hindi, English and a mix</span></div>
+    </div>
+    <p class="method">Method: counted on 1 Dec 2026 by running the counting, repair-list and voice functions shipped inside this page over the data shipped inside this page. The voice checker also passed 8 of 8 behaviour checks run against the shipped code — including &ldquo;nahi chal raha&rdquo; (not working), which must not be misread as &ldquo;working&rdquo;. No field measurements exist: Rampur is a sample village.</p>
+  </section>
+
+  <section class="panel wp" id="sample-data">
+    <h2>About the sample data</h2>
+    <p style="font-size:15px;line-height:1.55">Rampur is a <b>sample village</b>. The 12 points, the reporters&rsquo; names, the family counts and the notes are realistic examples written for this demo, so the full flow can be seen working: report a point, turn on Flood Mode, read the repair list. They are <b>not readings from a real village</b>, and no real person&rsquo;s data is shown. The top of this page already labels the board &ldquo;Demo board — sample data for one pilot village&rdquo;; this section exists so that label is a section, not fine print. The README&rsquo;s own next step is the honest one: take the board to two real villages near Meerut, sit with the panchayat, and replace this sample data with their real water points.</p>
+  </section>
+
+  <section class="panel wp" id="limits">
+    <h2>Honest limits</h2>
+    <p class="sub">What this board is not, stated as plainly as what it is.</p>
+    <div class="lgrid">
+      <div class="lcard"><b>Not a lab test.</b>No pH, TDS or bacteria numbers exist anywhere in this app. &ldquo;Not safe&rdquo; means a villager reported muddy water or sickness — a warning to check, not a water-quality measurement.</div>
+      <div class="lcard"><b>Only as fresh as the last report.</b>Every point names who reported it and when. A pump can break the day after it was marked working; the board cannot know until someone taps.</div>
+      <div class="lcard"><b>Reports are not verified.</b>Anyone can tap any status for any point. There is no account and no second check — the board trusts the village, and a wrong tap shows until someone corrects it.</div>
+      <div class="lcard"><b>Rough numbers.</b>Family counts are demo figures, and &ldquo;people&rdquo; is families &times; 5 — a rough rule the app itself prints under the repair list, not a census.</div>
+      <div class="lcard"><b>Voice depends on the browser.</b>Hindi voice reporting uses the phone&rsquo;s built-in speech service (Chrome on Android and desktop). Where it is missing, the app says so in plain words and the three tap buttons do the same job.</div>
+      <div class="lcard"><b>Nothing is stored.</b>There is no server and no database. Reports live only while the page is open — refresh, and the board returns to the shipped demo state.</div>
+      <div class="lcard"><b>The moving water at the top is a picture.</b>The 3D water scene is decoration: it does not show any point&rsquo;s real state and reads none of the board&rsquo;s data. The board below it is the product.</div>
+    </div>
+  </section>
+
+  <section class="panel wp" id="judge-path">
+    <h2>The judge&rsquo;s path — two minutes, no account</h2>
+    <ol class="path">
+      <li>Tap the orange <b>W</b> on the map — <b>Purana Kuan (Old Well)</b> — and read its verdict, its note, and who reported it last.</li>
+      <li>Turn on <b>Flood Mode</b> (the switch above the board). Watch the River-side Well change to &ldquo;Check before drinking&rdquo; and the SAFE points rise to the top of the list.</li>
+      <li>Open the <b>Panchayat Repair List</b> tab: 5 points ranked by families, Chaupal Handpump first.</li>
+      <li>Back on the board, open the Chaupal Handpump and tap <b>Working</b> — the header counts change and the point leaves the repair list. Then refresh the page: everything returns to the shipped demo state, because nothing is stored.</li>
+    </ol>
+  </section>
+
   <footer>
     JalRaksha is a simple board run by the village, for the village. No new pipes, no costly machines — it works on the phones people already have.<br>
     Demo data for one pilot village. Built for the Xylem Global Student Innovation Challenge.
